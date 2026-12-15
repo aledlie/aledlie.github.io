@@ -6,15 +6,13 @@
     "style": "xml",
     "parsableStyle": true,
 
-    "removeComments": true,
-    "removeEmptyLines": true,
+    "removeComments": false,
+    "removeEmptyLines": false,
     "truncateBase64": true,
 
     "fileSummary": false,
     "directoryStructure": true,
     "files": true,
-
-    "showLineNumbers": true,
 
     "includeEmptyDirectories": false,
     "git": {
