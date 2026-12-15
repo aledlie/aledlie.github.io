@@ -12,5 +12,4 @@ npx repomix "$ROOT" \
   --include-diffs \
   --no-files \
   --no-file-summary \
-  --output "$OUTPUT_FILE" \
-  >/dev/null
+  --output "$OUTPUT_FILE"
