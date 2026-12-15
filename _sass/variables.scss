@@ -295,9 +295,11 @@ $arrow-border-width: 10px;
 $font-size-small: 0.85em;
 $font-size-medium: 0.9em;
 $font-size-large: 0.95em;
-$font-size-mobile: 18px; /* Mobile body text */
-$font-size-mobile-base: 18px; /* Mobile <body> size; em-sized text and icons scale from it */
-$font-size-mobile-min: 1rem; /* Floor for the theme's tiny UI text on mobile */
+$font-size-mobile: 20px; /* Mobile body text */
+$font-size-mobile-root: 20px; /* Mobile <html> size; rem-sized spacing and UI scale from it */
+$font-size-mobile-base: 20px; /* Mobile <body> size; em-sized text and icons scale from it */
+$font-size-mobile-min: 0.9rem; /* Floor for the theme's tiny UI text on mobile (18px) */
+$avatar-size-mobile: 200px; /* Profile photo on phones, where it spans the full width */
 $font-size-heading-2: 1.3em; /* h2, archive titles */
 $font-size-pagination: 14px; /* Pagination links */
 $font-size-nav-items: 1.25rem; /* Navigation menu items */
