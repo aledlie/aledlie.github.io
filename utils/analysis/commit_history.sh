@@ -1,11 +1,5 @@
 #!/bin/bash
+# Write the full git log to logs.txt, the input for the other analysis scripts.
 
-# Run git log with verbose output and redirect to logs.txt
-git log -v > logs.txt
-
-# Check if the command was successful
-if [ $? -eq 0 ]; then
-    echo "Git log successfully written to logs.txt"
-else
-    echo "Error: Failed to generate git log"
-fi
+git log > logs.txt || { echo "Error: Failed to generate git log" >&2; exit 1; }
+echo "Git log successfully written to logs.txt"

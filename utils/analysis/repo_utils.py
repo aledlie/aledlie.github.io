@@ -6,16 +6,19 @@ logger = logging.getLogger(__name__)
 
 
 def get_repo_name() -> str | None:
-    """Run get_repo_name.sh to get the current GitHub repository name.
+    """Return the repository name from the current repo's `origin` remote URL.
+
+    Handles HTTPS (https://github.com/user/repo.git) and SSH (git@github.com:user/repo.git).
 
     Returns:
-        The repository name, or None if an error occurs.
+        The repository name, or None if it cannot be determined.
     """
     try:
-        result = subprocess.check_output(["./get_repo_name.sh"], text=True)
-        # Extract repo name from "Repository name: <name>"
-        repo_name = result.split(": ")[1].strip()
-        return repo_name
-    except (subprocess.CalledProcessError, IndexError):
-        logger.error("Could not get repository name from get_repo_name.sh")
+        url = subprocess.check_output(
+            ["git", "remote", "get-url", "origin"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (subprocess.CalledProcessError, OSError):
+        logger.error("Could not read the origin remote URL")
         return None
+    name = url.rstrip("/").rsplit("/", 1)[-1].rsplit(":", 1)[-1].removesuffix(".git")
+    return name or None
