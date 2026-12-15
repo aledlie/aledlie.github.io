@@ -655,10 +655,15 @@ html body .greedy-nav .site-title {
       font-size: 1.2em;
     }
 
-    .visible-links {
-      gap: 0.02rem;
+    /* Keep links visible on mobile (no JS menu toggle is loaded); wrap into rows */
+    .nav-links {
+      margin-right: 0;
+      margin-left: 0;
+      gap: 0 0.25rem;
 
       a {
+        display: inline-block;
+        margin-right: 0;
         padding: 0.4rem 0.5rem;
         font-size: $font-size-medium;
         font-weight: $font-weight-black;
@@ -721,7 +726,7 @@ html body .greedy-nav .site-title {
 
 /* Small phone breakpoint */
 @media (max-width: $small) {
-  .page__content {
+  .page-content {
     padding: 0.5em;
 
     h1 {
