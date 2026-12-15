@@ -174,7 +174,6 @@
   display: -webkit-box;
   display: flexbox;
   display: flex;
-  -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
   min-height: $nav-height;
@@ -218,15 +217,12 @@
     display: -webkit-box;
     display: flexbox;
     display: flex;
-    -webkit-box-pack: end;
     -ms-flex-pack: end;
     justify-content: flex-end;
-    -webkit-box-flex: 1;
     flex: 1;
     overflow: hidden;
 
     li {
-      -webkit-box-flex: 0;
       flex: none;
     }
 
