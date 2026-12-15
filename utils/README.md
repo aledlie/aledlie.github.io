@@ -21,10 +21,9 @@ utils/
 Git repository analysis scripts for commit patterns and statistics.
 - `average_commits.sh` - Calculate average commits per time period
 - `commit_distribution.sh` - Analyze commit distribution patterns
-- `commits_by_*.sh` - Commits by hour, day, month, day of week
+- `commits_by_*.sh` - Commits by hour, day of week, month
 - `commit_history.sh` - Write the full `git log` to `logs.txt`
-- `get_repo_name.sh` - Print the repository name from the `origin` remote URL
-- `repo_utils.py` - Shared Python utilities for repo analysis
+- `repo_utils.py` - Shared Python utilities for repo analysis (repository name from the `origin` remote)
 
 ### scripts/
 Build tooling, migration scripts, and repository maintenance.
