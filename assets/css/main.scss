@@ -644,6 +644,29 @@ html body .greedy-nav .site-title {
 }
 
 @media (max-width: $medium) {
+  /* Larger base text on phones; em-sized text and icons scale with it */
+  body {
+    font-size: $font-size-mobile-base;
+  }
+
+  /* Profile photo: use the desktop size, since the profile spans the full width on phones */
+  /* body prefix matches the specificity of the body .sidebar rule above */
+  body .sidebar .author-avatar img {
+    width: $avatar-size-lg;
+    height: $avatar-size-lg;
+  }
+
+  /* The theme sizes this UI text at 0.6-0.75em or 14px, too small to read on phones */
+  .back-to-top,
+  .page__footer-copyright,
+  .page__footer-copyright a,
+  .social-icons a,
+  .author-urls a,
+  .author-urls span.label,
+  .pagination li a {
+    font-size: $font-size-mobile-min;
+  }
+
   .greedy-nav {
     padding: 0.1rem 0.5rem;
     flex-direction: column;
