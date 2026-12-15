@@ -2,49 +2,40 @@
 # Wrapper: regenerates all repomix artifacts in docs/repomix.
 # Each artifact is built in a temp dir and moved into place only on success,
 # so a failed step never leaves docs/repomix without its last good copy.
+# The artifacts are independent, so they are built in parallel.
 set -euo pipefail
 
-source "$(cd "$(dirname "$0")" && pwd)/find-path.sh" "${1:-}"
+source "$(dirname "$0")/find-path.sh"
 
-PROJECT="$(basename "$ROOT")"
-OUTPUT_SUBDIR="docs/repomix"
-
-echo "File set up..."
 mkdir -p "$OUTPUT"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
-echo "Generating all $PROJECT repomix files..."
+echo "Generating all $(basename "$ROOT") repomix files..."
 
-file_ext() {
-  case "$1" in
-    token-tree|git-history) echo "txt" ;;
-    *) echo "xml" ;;
-  esac
-}
+# Each entry is the artifact's output file; its script is <name>.sh beside this one.
+ARTIFACTS=(git-evolution.xml token-tree.txt repo-compressed.xml repomix.xml git-history.txt)
 
-filepath() {
-  echo "$1/$2.$3"
-}
+pids=()
+for file in "${ARTIFACTS[@]}"; do
+  name="${file%.*}"
+  [[ -f "$SCRIPT_DIR/$name.sh" ]] || { echo "Error: missing script: $SCRIPT_DIR/$name.sh" >&2; exit 1; }
+  bash "$SCRIPT_DIR/$name.sh" "$TMP_DIR/$file" >"$TMP_DIR/$name.log" 2>&1 &
+  pids+=($!)
+done
 
 failed=()
-ARTIFACTS=("git-evolution" "token-tree" "repo-compressed" "repomix" "git-history")
-for name in "${ARTIFACTS[@]}"; do
-  ext="$(file_ext "$name")"
-  script_path="$(filepath "$INPUT" "$name" "sh")"
-  tmp_file="$(filepath "$TMP_DIR" "$name" "$ext")"
-  log_file="$TMP_DIR/$name.log"
-  output_file="$(filepath "$OUTPUT" "$name" "$ext")"
-  output_relative="$(filepath "$OUTPUT_SUBDIR" "$name" "$ext")"
+for i in "${!ARTIFACTS[@]}"; do
+  file="${ARTIFACTS[$i]}"
+  name="${file%.*}"
+  output_file="$OUTPUT/$file"
+  output_relative="${output_file#"$ROOT"/}"
 
-  [[ -f "$script_path" ]] || { echo "Error: missing script: $script_path" >&2; exit 1; }
-
-  if bash "$script_path" "$tmp_file" >"$log_file" 2>&1 && [[ -s "$tmp_file" ]]; then
-    mv -f "$tmp_file" "$output_file"
-    tokens="$("$TOKEN_SCRIPT" "$output_file")"
-    printf -- "- %s : %s\n" "$output_relative" "$tokens"
+  if wait "${pids[$i]}" && [[ -s "$TMP_DIR/$file" ]]; then
+    mv -f "$TMP_DIR/$file" "$output_file"
+    printf -- "- %s : %s\n" "$output_relative" "$(python3 -I "$SCRIPT_DIR/token-counts.py" "$output_file")"
   else
     echo "Error: $name failed; kept previous $output_relative (if any). Output:" >&2
-    sed 's/^/    /' "$log_file" >&2
+    sed 's/^/    /' "$TMP_DIR/$name.log" >&2
     failed+=("$name")
   fi
 done
