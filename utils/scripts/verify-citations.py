@@ -4,6 +4,7 @@ Verify citation links in Jekyll-formatted technical reports.
 Checks for valid HTTP/HTTPS responses and broken links.
 """
 
+import argparse
 import re
 import sys
 from urllib.request import urlopen
@@ -80,17 +81,19 @@ def check_file(filepath: Path) -> Dict:
 
 def main():
     """Main entry point."""
-    reports_dir = Path('/Users/alyshialedlie/code/personal-site/_reports')
-
-    # Files to check
-    files_to_check = [
-        reports_dir / 'agentic-self-optimization-architecture.md',
-        reports_dir / 'self-optimizing-agentic-systems.md'
-    ]
+    parser = argparse.ArgumentParser(
+        description="Verify citation links in markdown files."
+    )
+    parser.add_argument(
+        'files', nargs='+', type=Path, metavar='FILE',
+        help="Markdown file(s) to check, e.g. _reports/*.md"
+    )
+    files_to_check = parser.parse_args().files
 
     all_results = []
     total_valid = 0
     total_broken = 0
+    missing_files = 0
 
     print("=" * 70)
     print("Citation Link Verification Report")
@@ -104,6 +107,7 @@ def main():
 
         if 'error' in result:
             print(f"  ERROR: {result['error']}")
+            missing_files += 1
             continue
 
         print(f"  Total URLs: {result['total_urls']}")
@@ -127,9 +131,11 @@ def main():
     print(f"Total URLs checked: {total_valid + total_broken}")
     print(f"Valid: {total_valid}")
     print(f"Broken: {total_broken}")
+    if missing_files:
+        print(f"Files not found: {missing_files}")
 
-    if total_broken > 0:
-        print("\n⚠️  Some citations are broken. Fix before publishing.")
+    if total_broken > 0 or missing_files:
+        print("\n⚠️  Some citations are broken or files are missing. Fix before publishing.")
         return 1
     else:
         print("\n✓ All citations verified successfully.")
