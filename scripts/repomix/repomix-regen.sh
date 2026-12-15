@@ -32,7 +32,7 @@ for i in "${!ARTIFACTS[@]}"; do
 
   if wait "${pids[$i]}" && [[ -s "$TMP_DIR/$file" ]]; then
     mv -f "$TMP_DIR/$file" "$output_file"
-    printf -- "- %s : %s\n" "$output_relative" "$(python3 -I "$SCRIPT_DIR/token-counts.py" "$output_file")"
+    printf -- "- %s : %s\n" "$output_relative" "$(python3 "$SCRIPT_DIR/token-counts.py" "$output_file")"
   else
     echo "Error: $name failed; kept previous $output_relative (if any). Output:" >&2
     sed 's/^/    /' "$TMP_DIR/$name.log" >&2

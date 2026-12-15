@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print the token count of a file, using the encoding set in repomix.config.json.
 
-Without tiktoken installed it prints an approximate word count, labelled as such.
+If tiktoken is missing or fails, it prints an approximate word count, labelled as such.
 """
 import json
 import sys
@@ -24,7 +24,13 @@ def main() -> int:
         print(f"~{len(text.split())} words (tiktoken not installed)")
         return 0
 
-    print(f"{len(tiktoken.get_encoding(encoding).encode(text, disallowed_special=())):,} tokens")
+    try:
+        count = len(tiktoken.get_encoding(encoding).encode(text, disallowed_special=()))
+    except Exception as e:  # e.g. the encoding's data file could not be fetched
+        print(f"~{len(text.split())} words (tiktoken failed: {type(e).__name__})")
+        return 0
+
+    print(f"{count:,} tokens")
     return 0
 
 
