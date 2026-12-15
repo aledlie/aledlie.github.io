@@ -10,7 +10,9 @@ utils/
 ├── scripts/        # Build, migration, and cleanup scripts
 ├── plotting/       # Python visualization scripts
 ├── mcp_server.py   # MCP server for utilities
-└── pyproject.toml  # Python project configuration
+├── pyproject.toml  # Python project configuration
+├── requirements.txt # Python dependencies for plotting/
+└── LICENSE.md      # MIT license
 ```
 
 ## Subdirectories
@@ -20,6 +22,8 @@ Git repository analysis scripts for commit patterns and statistics.
 - `average_commits.sh` - Calculate average commits per time period
 - `commit_distribution.sh` - Analyze commit distribution patterns
 - `commits_by_*.sh` - Commits by hour, day, month, day of week
+- `commit_history.sh` - Write the full `git log` to `logs.txt`
+- `get_repo_name.sh` - Print the repository name from the `origin` remote URL
 - `repo_utils.py` - Shared Python utilities for repo analysis
 
 ### scripts/
@@ -30,6 +34,7 @@ Build tooling, migration scripts, and repository maintenance.
 - `migrate-scss-functions.sh` - SCSS migration utilities
 - `setup-doppler.sh` - Doppler secrets setup
 - `convert_*.sh` - Naming convention converters
+- `verify-citations.py` - Check that citation URLs in the given markdown files return valid HTTP responses
 
 ### plotting/
 Python scripts for generating visualizations.
@@ -43,6 +48,9 @@ Python scripts for generating visualizations.
 ## Usage
 
 ```bash
+# Install Python dependencies for plotting
+pip install -r utils/requirements.txt
+
 # Run plotting scripts
 cd utils/plotting
 python plot_repo.py --chart-type hour
@@ -54,6 +62,9 @@ cd utils/analysis
 # Run build utilities
 cd utils/scripts
 ./find-duplicates.sh --preset all
+
+# Check citation links in reports (from the repo root)
+python3 utils/scripts/verify-citations.py _reports/*.md
 ```
 
 ## Documentation
