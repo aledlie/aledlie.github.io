@@ -14,7 +14,7 @@
     fbq('init', '{{ site.analytics.facebook_pixel.pixel_id }}');
     fbq('track', 'PageView');
   }
-  // Delay pixel load to avoid blocking page load metrics
+  /* Delay pixel load to avoid blocking page load metrics */
   if ('requestIdleCallback' in window) {
     requestIdleCallback(function() { setTimeout(loadFacebookPixel, 2500); });
   } else {
