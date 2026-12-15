@@ -18,11 +18,13 @@ utils/
 ## Subdirectories
 
 ### analysis/
-Git repository analysis scripts for commit patterns and statistics.
-- `average_commits.sh` - Calculate average commits per time period
-- `commit_distribution.sh` - Analyze commit distribution patterns
-- `commits_by_*.sh` - Commits by hour, day of week, month
-- `commit_history.sh` - Write the full `git log` to `logs.txt`
+Git commit statistics. Each script reads `logs.txt` and writes its result to the current directory.
+- `commit_history.sh` - Write the full `git log` to `logs.txt` (run this first)
+- `commits_by_hour.sh` - Commits per hour of day, written to `commit_counts.txt`
+- `commits_by_day_of_week.sh` - Commits per day of week (0 = Sunday), written to `commit_counts_day.txt`
+- `commits_by_month.sh` - Commits per month (1 = January), written to `commit_counts_month.txt`
+- `commit_distribution.sh` - How many days had 1-5, 6-10, ... commits, written to `average_commits.txt` (read by `plot_avg_commits.py`)
+- `average_commits.sh` - Average commits per hour on days with a commit in that hour, written to `average_commits_by_hour.txt` (no plotting script reads it yet)
 - `repo_utils.py` - Shared Python utilities for repo analysis (repository name from the `origin` remote)
 
 ### scripts/
@@ -49,16 +51,34 @@ Python scripts for generating visualizations.
 ```bash
 # Install Python dependencies for plotting
 pip install -r utils/requirements.txt
+```
 
-# Run plotting scripts
-cd utils/plotting
-python plot_repo.py --chart-type hour
+### Commit charts
 
-# Run analysis scripts
-cd utils/analysis
-./commits_by_hour.sh
+The analysis and plotting scripts pass data through files in the current directory,
+so run both from the same place: the root of the repository you want to chart.
+Charts are saved to `images/` there.
 
-# Run build utilities
+```bash
+U=~/Developer/code/aledlie.github.io/utils   # adjust to where this repo lives
+cd /path/to/repo-to-chart
+mkdir -p images
+
+bash $U/analysis/commit_history.sh             # git log -> logs.txt
+bash $U/analysis/commits_by_hour.sh            # -> commit_counts.txt
+bash $U/analysis/commits_by_day_of_week.sh     # -> commit_counts_day.txt
+bash $U/analysis/commits_by_month.sh           # -> commit_counts_month.txt
+bash $U/analysis/commit_distribution.sh        # -> average_commits.txt
+
+python3 $U/plotting/plot_repo.py --chart-type hour   # images/commits_by_hour_<repo>.png
+python3 $U/plotting/plot_repo.py --chart-type pie    # images/commits_by_day_month_<repo>.png
+python3 $U/plotting/plot_avg_commits.py              # images/average_commits.png
+```
+
+### Other utilities
+
+```bash
+# Find duplicate code
 cd utils/scripts
 ./find-duplicates.sh --preset all
 
