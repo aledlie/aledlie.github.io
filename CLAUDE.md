@@ -19,16 +19,23 @@ npm run test                # Jest unit tests
 npm run test:e2e            # Playwright (Chrome, Firefox, Safari, Mobile)
 npm run test:performance    # Lighthouse audits
 npm run test:links          # Link checker
-npm run test:ci             # CI variant (build + jest --coverage + Playwright, GitHub reporter)
+npm run test:ci             # Local CI approximation (build + jest --coverage + Playwright, GitHub reporter)
+npm run test:watch          # Jest watch mode
 
 # Linting
 npm run lint:scss           # SCSS linting
 npm run lint:scss:fix       # Auto-fix SCSS
+npm run format:scss         # Prettier for SCSS
+
+# Tooling
+npm run repomix             # Regenerate docs/repomix/ artifacts
 ```
 
 ## Architecture
 
 > **Details:** [docs/ARCHITECTURE-DATA-FLOWS.md](docs/ARCHITECTURE-DATA-FLOWS.md) - Data flows, mermaid diagrams, component relationships
+>
+> **Theme:** loaded from the `minimal-mistakes-jekyll` gem; `remote_theme` is commented out in `_config.yml` (temporary SSL workaround).
 
 | Component | Location | Notes |
 |-----------|----------|-------|
@@ -36,9 +43,9 @@ npm run lint:scss:fix       # Auto-fix SCSS
 | Layouts | `_layouts/` | Page templates (home, single, archive, etc.) |
 | Includes | `_includes/` | Schema (`*schema*`) and UI components |
 | Styles | `assets/css/main.scss`, `_sass/` | Heavily customized theme |
-| Tool config | `config/` | Playwright, stylelint configs |
-| Tests | `tests/` | unit/, e2e/, performance/, analytics/, baseline/, visual/, links/ |
-| Utils | `utils/` | analysis/, plotting/, scripts/ |
+| Tool config | `config/` | Playwright, Lighthouse, stylelint, prettier, audit-ci configs; shared constants |
+| Tests | `tests/` | unit/, e2e/, performance/, analytics/, baseline/, visual/, links/, test-cases/ (`coverage/`, `playwright-report/`, `test-results/` are git-ignored output) |
+| Utils | `utils/` | Python tooling (see `utils/README.md`): analysis/, plotting/, scripts/ (shell helpers), `mcp_server.py` |
 | Scripts | `scripts/repomix/` | Repomix pipeline, git analysis |
 | Repomix | `docs/repomix/` | 5 artifacts (token-tree, repomix, repo-compressed, git-evolution, git-history) |
 
@@ -49,7 +56,7 @@ npm run lint:scss:fix       # Auto-fix SCSS
 | `_posts/` | Blog posts (YYYY-MM-DD-title.md); Jekyll built-in, not declared in `_config.yml` |
 | `_projects/` | Portfolio items |
 | `_reports/` | Technical reports |
-| `_work/` | Work-in-progress |
+| `_work/` | Work items (published at `/work/:path/`) |
 
 ## Front Matter
 
@@ -79,7 +86,7 @@ header:
 
 ## Important Notes
 
-1. **Testing:** Run `npm run test:all` before pushing (CI runs `test:ci`)
+1. **Testing:** Run `npm run test:all` before pushing. CI (`.github/workflows/test.yml`) runs build, jest `--ci --coverage`, and Playwright as separate steps, plus audit and Lighthouse jobs
 2. **Accessibility:** WCAG 2.1 AA compliant - test with `npm run test:e2e`
 3. **CSS:** Many `!important` declarations in `_sass/` and `assets/css/` override the theme (intentional)
 4. **Schema:** Validate changes with [Google Rich Results Test](https://search.google.com/test/rich-results)
@@ -90,11 +97,8 @@ header:
 
 | Doc | Purpose |
 |-----|---------|
-| [docs/ARCHITECTURE-DATA-FLOWS.md](docs/ARCHITECTURE-DATA-FLOWS.md) | Architecture deep dive |
+| [docs/README.md](docs/README.md) | Docs index |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Change history |
 | [docs/schema/](docs/schema/) | Schema.org guides |
 | [docs/setup/](docs/setup/) | Local setup troubleshooting |
 | [docs/BACKLOG.md](docs/BACKLOG.md) | Open work items |
-
----
-**Last Updated:** 2026-12-16
