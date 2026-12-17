@@ -26,33 +26,9 @@ npm run test:all
 - **Deployment:** GitHub Pages via GitHub Actions
 - **Testing:** Jest (unit), Playwright (E2E), Lighthouse (performance)
 
-## Project Structure
+## Project Structure & Docs
 
-```
-_posts/          # Blog posts
-_projects/       # Portfolio items
-_reports/        # Technical reports
-_work/           # Work-in-progress content
-_layouts/        # Page templates
-_includes/       # Reusable components (schema, analytics)
-_sass/           # Theme style overrides
-assets/          # CSS, JS, images
-config/          # Tool configurations
-tests/           # Test suites
-scripts/repomix/ # Repomix pipeline, git analysis
-utils/           # Utility scripts
-docs/            # Documentation
-docs/repomix/    # AI-consumable codebase artifacts
-```
-
-## Documentation
-
-| Document | Purpose |
-|----------|---------|
-| [CLAUDE.md](CLAUDE.md) | Development guide and commands |
-| [docs/ARCHITECTURE-DATA-FLOWS.md](docs/ARCHITECTURE-DATA-FLOWS.md) | Detailed architecture and data flows |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Change history |
-| [docs/schema/](docs/schema/) | Schema.org implementation |
+See [CLAUDE.md](CLAUDE.md) for commands, directory layout and conventions, and [docs/ARCHITECTURE-DATA-FLOWS.md](docs/ARCHITECTURE-DATA-FLOWS.md) for data flows. Other docs: [CHANGELOG](docs/CHANGELOG.md), [Schema.org guides](docs/schema/).
 
 ## Key Features
 
