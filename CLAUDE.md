@@ -68,9 +68,10 @@ title: "Title"
 date: YYYY-MM-DD
 categories: [category]
 tags: [tag1, tag2]
-schema_type: tech-article  # Optional: tech-article, analysis-article, how-to
 ---
 ```
+
+Optional `schema_type` (e.g. `TechArticle`, `AnalysisNewsArticle`, `HowTo`) is case-sensitive; see [docs/schema/](docs/schema/) for values, templates and validation.
 
 **Page:**
 ```yaml
@@ -89,7 +90,7 @@ header:
 1. **Testing:** Run `npm run test:all` before pushing. CI (`.github/workflows/test.yml`) runs build, jest `--ci --coverage`, and Playwright as separate steps, plus audit and Lighthouse jobs
 2. **Accessibility:** WCAG 2.1 AA compliant - test with `npm run test:e2e`
 3. **CSS:** Many `!important` declarations in `_sass/` and `assets/css/` override the theme (intentional)
-4. **Schema:** Validate changes with [Google Rich Results Test](https://search.google.com/test/rich-results)
+4. **Schema:** Validate changes per [docs/schema/README.md](docs/schema/README.md) (Google Rich Results Test)
 5. **Liquid:** Wrap `{{...}}` in `{% raw %}...{% endraw %}`
 6. **Ruby warnings:** Deprecation warnings suppressed via `RUBYOPT="-W:no-deprecated"` in npm scripts
 
