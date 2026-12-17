@@ -1,4 +1,4 @@
-# The Parlor
+# ℵ₀ ([AlephNull](https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument))
 
 A Jekyll-based personal website with clean, minimal academic blog aesthetics.
 
@@ -10,9 +10,8 @@ See [CLAUDE.md](CLAUDE.md) for setup, commands and tests (`bundle install`, `npm
 
 ## Tech Stack
 
-- **Framework:** Jekyll 4.3 (Ruby 4.0.6) with Minimal Mistakes theme
+- **Framework:** Jekyll with Minimal Mistakes theme
 - **Styling:** Custom SCSS (heavily modified theme)
-- **Deployment:** GitHub Pages via GitHub Actions
 - **Testing:** Jest (unit), Playwright (E2E), Lighthouse (performance)
 
 ## Project Structure & Docs
@@ -28,4 +27,4 @@ See [CLAUDE.md](CLAUDE.md) for commands, directory layout and conventions, and [
 
 ## License
 
-Personal project - All rights reserved.
+See [utils/LICENSE.md](utils/LICENSE.md) (MIT).

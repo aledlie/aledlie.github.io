@@ -7,6 +7,7 @@ Gemfile.lock
 
 # Testing
 tests/test-results/
+test-results/
 tests/playwright-report/
 playwright-report/
 tests/performance/results/

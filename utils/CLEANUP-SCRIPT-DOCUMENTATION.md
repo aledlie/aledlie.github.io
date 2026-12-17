@@ -207,7 +207,7 @@ The cleanup only removes non-functional files. If build fails:
 3. Check dependencies: `npm install`
 4. Review git diff: `git diff` to see what was removed
 
-**Note:** Ruby version issues are unrelated to cleanup - see `docs/setup/RUBY_3.4.4_COMPATIBILITY_ISSUE.md`
+**Note:** Ruby version issues are unrelated to cleanup
 
 ## Data Architecture Alignment
 

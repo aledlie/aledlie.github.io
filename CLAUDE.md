@@ -2,7 +2,7 @@
 
 Guidance for Claude Code when working with this Jekyll-based personal website.
 
-**Site:** https://www.aledlie.com | **Theme:** Minimal Mistakes (contrast skin) | **Deployment:** GitHub Pages
+**Site:** https://www.aledlie.com | **Theme:** Minimal Mistakes (contrast skin) | **Deployment:** GitHub Pages via the `Deploy Jekyll site to Pages` workflow (`.github/workflows/jekyll.yml`, runs on push to `master`)
 
 ## Commands
 
@@ -43,8 +43,10 @@ npm run repomix             # Regenerate docs/repomix/ artifacts
 | Layouts | `_layouts/` | Page templates (home, single, archive, etc.) |
 | Includes | `_includes/` | Schema (`*schema*`) and UI components |
 | Styles | `assets/css/main.scss`, `_sass/` | Heavily customized theme |
+| Homage | `homage/index.md` | Memorial tribute page to Sumedh Joshi, served at `/homage/` and linked from the nav (`_data/navigation.yml`) |
+| SumedhSite | `SumedhSite/` | Holds `sumedhjoshi.github.io` and `rss-enhanced.xml`; listed under `exclude:` in `_config.yml`, so Jekyll doesn't build it |
 | Tool config | `config/` | Playwright, Lighthouse, stylelint, prettier, audit-ci configs; `mise.toml` (Node 22 locally; CI matrix runs 22 and 24); `constants.js` (test constants) and `constants.py` (plotting constants) |
-| Tests | `tests/` | unit/, e2e/, performance/, analytics/, baseline/, visual/, links/, test-cases/ (`coverage/`, `playwright-report/`, `test-results/` are git-ignored output) |
+| Tests | `tests/` | unit/, e2e/, performance/, analytics/, baseline/, visual/, links/, test-cases/ (`coverage/`, `playwright-report/`, `tests/test-results/` are git-ignored output) |
 | Utils | `utils/` | Python tooling (see `utils/README.md`): analysis/, plotting/, scripts/ (shell helpers), `mcp_server.py` |
 | Scripts | `scripts/repomix/` | Repomix pipeline, git analysis (other shell helpers live in `utils/scripts/`) |
 | Repomix | `docs/repomix/` | 5 artifacts (token-tree, repomix, repo-compressed, git-evolution, git-history) |
@@ -101,6 +103,6 @@ header:
 | [docs/README.md](docs/README.md) | Docs index |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Change history |
 | [docs/schema/](docs/schema/) | Schema.org guides |
-| [docs/setup/](docs/setup/) | Local setup: Doppler secrets, build issue fixes, Ruby compatibility notes |
+| [docs/setup/](docs/setup/) | Local setup: Doppler secrets, build issue fixes |
 | [docs/css-maintainability-fix.md](docs/css-maintainability-fix.md) | `!important` reduction notes (context for the CSS note above) |
 | [docs/BACKLOG.md](docs/BACKLOG.md) | Open work items |
