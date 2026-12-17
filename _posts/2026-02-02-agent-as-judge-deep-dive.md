@@ -24,7 +24,7 @@ tags:
   - llm-evaluation
   - agent-evaluation
   - ai-observability
-schema_type: tech-article
+schema_type: TechArticle
 ---
 
 *This is a deep-dive companion to [Why All Your Fears About AI Are Right](/ai-fears-measurement/). That post covers the broader measurement problem; this one gets technical about evaluating AI agents specifically.*

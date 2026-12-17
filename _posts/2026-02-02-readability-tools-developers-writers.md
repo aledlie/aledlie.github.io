@@ -26,7 +26,7 @@ tags:
   - python
   - javascript
   - writing-tools
-schema_type: tech-article
+schema_type: TechArticle
 schema_dependencies: "Python, Node.js, npm"
 schema_proficiency: "Beginner to Intermediate"
 schema_section: "Content Development"

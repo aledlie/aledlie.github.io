@@ -23,7 +23,7 @@ categories:
 tags:
   - ai-quality
   - generative-ai
-schema_type: tech-article
+schema_type: TechArticle
 canonical_url: https://www.aledlie.com/ai-fears/
 datePublished: 2026-02-02
 dateModified: 2026-02-02
