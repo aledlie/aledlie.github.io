@@ -16,8 +16,8 @@ npm run build               # Production build
 # Testing
 npm run test:all            # All tests (build + unit + e2e + perf)
 npm run test                # Jest unit tests
-npm run test:e2e            # Playwright (Chrome, Firefox, Safari, Mobile)
-npm run test:performance    # Lighthouse audits
+npm run test:e2e            # Playwright (Chromium, Firefox, Mobile Chrome)
+npm run test:performance    # Lighthouse audits (local script; CI uses `lhci autorun` with config/lighthouserc.js)
 npm run test:links          # Link checker
 npm run test:ci             # Local CI approximation (build + jest --coverage + Playwright, GitHub reporter)
 npm run test:watch          # Jest watch mode
@@ -35,7 +35,7 @@ npm run repomix             # Regenerate docs/repomix/ artifacts
 
 > **Details:** [docs/ARCHITECTURE-DATA-FLOWS.md](docs/ARCHITECTURE-DATA-FLOWS.md) - Data flows, mermaid diagrams, component relationships
 >
-> **Theme:** loaded from the `minimal-mistakes-jekyll` gem; `remote_theme` is commented out in `_config.yml` (temporary SSL workaround).
+> **Theme:** loaded from the `minimal-mistakes-jekyll` gem; `remote_theme` is commented out in `_config.yml` (SSL workaround; see the comment there for status). Ruby 4.0.6 (`.ruby-version`).
 
 | Component | Location | Notes |
 |-----------|----------|-------|
@@ -43,7 +43,7 @@ npm run repomix             # Regenerate docs/repomix/ artifacts
 | Layouts | `_layouts/` | Page templates (home, single, archive, etc.) |
 | Includes | `_includes/` | Schema (`*schema*`) and UI components |
 | Styles | `assets/css/main.scss`, `_sass/` | Heavily customized theme |
-| Tool config | `config/` | Playwright, Lighthouse, stylelint, prettier, audit-ci configs; `mise.toml` (Node 22); `constants.js` (test constants) and `constants.py` (plotting constants) |
+| Tool config | `config/` | Playwright, Lighthouse, stylelint, prettier, audit-ci configs; `mise.toml` (Node 22 locally; CI matrix runs 22 and 24); `constants.js` (test constants) and `constants.py` (plotting constants) |
 | Tests | `tests/` | unit/, e2e/, performance/, analytics/, baseline/, visual/, links/, test-cases/ (`coverage/`, `playwright-report/`, `test-results/` are git-ignored output) |
 | Utils | `utils/` | Python tooling (see `utils/README.md`): analysis/, plotting/, scripts/ (shell helpers), `mcp_server.py` |
 | Scripts | `scripts/repomix/` | Repomix pipeline, git analysis (other shell helpers live in `utils/scripts/`) |

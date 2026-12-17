@@ -6,22 +6,11 @@ A Jekyll-based personal website with clean, minimal academic blog aesthetics.
 
 ## Quick Start
 
-```bash
-# Install dependencies
-bundle install
-npm install
-
-# Serve locally
-npm run serve
-# Site available at http://localhost:4000
-
-# Run all tests
-npm run test:all
-```
+See [CLAUDE.md](CLAUDE.md) for setup, commands and tests (`bundle install`, `npm install`, `npm run serve`).
 
 ## Tech Stack
 
-- **Framework:** Jekyll 4.3 with Minimal Mistakes theme
+- **Framework:** Jekyll 4.3 (Ruby 4.0.6) with Minimal Mistakes theme
 - **Styling:** Custom SCSS (heavily modified theme)
 - **Deployment:** GitHub Pages via GitHub Actions
 - **Testing:** Jest (unit), Playwright (E2E), Lighthouse (performance)

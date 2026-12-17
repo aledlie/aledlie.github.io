@@ -4,8 +4,7 @@ This directory contains all documentation for The Parlor (www.aledlie.com) Jekyl
 
 ## Quick Start
 
-- **New to this project?** Start with `ARCHITECTURE-DATA-FLOWS.md` for system overview
-- **Understanding the architecture?** See `ARCHITECTURE-DATA-FLOWS.md` for data flows and patterns
+- **New to this project?** Start with `ARCHITECTURE-DATA-FLOWS.md` for system overview and data flows
 - **Setting up locally?** See `setup/` directory
 - **Working with Schema.org?** See `schema/` directory
 
@@ -27,6 +26,7 @@ docs/
 │   └── archives/                 # Historical documentation
 ├── setup/                        # Local development setup
 ├── css-maintainability-fix.md    # CSS maintainability notes
+├── BACKLOG.md                    # Open work items
 ├── CHANGELOG.md                  # Project change history
 ├── ARCHITECTURE-DATA-FLOWS.md    # System architecture overview
 └── README.md                     # This file
@@ -45,15 +45,7 @@ docs/
 | `schema/TESTING-AND-MONITORING.md` | Testing, validation, and Search Console monitoring |
 | `schema/SITE_SCHEMA_ANALYSIS.md` | Complete analysis of site schema implementation |
 
-### Schema Quick Reference
-
-Add to blog post front matter:
-
-```yaml
-schema_type: TechArticle  # or AnalysisNewsArticle, HowTo
-```
-
-See `schema/README.md` for decision tree and examples.
+See `schema/README.md` for the `schema_type` front-matter values, decision tree and examples.
 
 ---
 
@@ -75,6 +67,8 @@ See `schema/README.md` for decision tree and examples.
 |------|-------------|
 | `CHANGELOG.md` | **Project change history** - all notable changes |
 | `ARCHITECTURE-DATA-FLOWS.md` | Comprehensive architecture and data flow documentation |
+| `BACKLOG.md` | Open work items |
+| `css-maintainability-fix.md` | `!important` reduction notes |
 
 ---
 
@@ -105,14 +99,6 @@ See `schema/README.md` for decision tree and examples.
 - Update this README when adding new documentation
 - Move outdated docs to appropriate `archives/` directory
 - Keep CHANGELOG.md current with changes
-
----
-
-## Need Help?
-
-1. **Understanding the architecture?** → `ARCHITECTURE-DATA-FLOWS.md`
-2. **Schema.org questions?** → `schema/README.md` (start here) or `schema/IMPLEMENTATION-GUIDE.md`
-3. **Build issues?** → `setup/BUILD_ISSUE_RESOLUTION.md`
 
 ---
 
