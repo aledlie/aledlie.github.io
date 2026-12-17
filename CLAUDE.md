@@ -43,10 +43,10 @@ npm run repomix             # Regenerate docs/repomix/ artifacts
 | Layouts | `_layouts/` | Page templates (home, single, archive, etc.) |
 | Includes | `_includes/` | Schema (`*schema*`) and UI components |
 | Styles | `assets/css/main.scss`, `_sass/` | Heavily customized theme |
-| Tool config | `config/` | Playwright, Lighthouse, stylelint, prettier, audit-ci configs; shared constants |
+| Tool config | `config/` | Playwright, Lighthouse, stylelint, prettier, audit-ci configs; `mise.toml` (Node 22); `constants.js` (test constants) and `constants.py` (plotting constants) |
 | Tests | `tests/` | unit/, e2e/, performance/, analytics/, baseline/, visual/, links/, test-cases/ (`coverage/`, `playwright-report/`, `test-results/` are git-ignored output) |
 | Utils | `utils/` | Python tooling (see `utils/README.md`): analysis/, plotting/, scripts/ (shell helpers), `mcp_server.py` |
-| Scripts | `scripts/repomix/` | Repomix pipeline, git analysis |
+| Scripts | `scripts/repomix/` | Repomix pipeline, git analysis (other shell helpers live in `utils/scripts/`) |
 | Repomix | `docs/repomix/` | 5 artifacts (token-tree, repomix, repo-compressed, git-evolution, git-history) |
 
 ### Collections
@@ -101,5 +101,6 @@ header:
 | [docs/README.md](docs/README.md) | Docs index |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Change history |
 | [docs/schema/](docs/schema/) | Schema.org guides |
-| [docs/setup/](docs/setup/) | Local setup troubleshooting |
+| [docs/setup/](docs/setup/) | Local setup: Doppler secrets, build issue fixes, Ruby compatibility notes |
+| [docs/css-maintainability-fix.md](docs/css-maintainability-fix.md) | `!important` reduction notes (context for the CSS note above) |
 | [docs/BACKLOG.md](docs/BACKLOG.md) | Open work items |

@@ -1,7 +1,5 @@
 # Documentation Index
 
-**Last Updated:** 2026-03-08
-
 This directory contains all documentation for The Parlor (www.aledlie.com) Jekyll site.
 
 ## Quick Start
