@@ -9,16 +9,20 @@
 .sidebar {
   @include clearfix;
 
-  // @include breakpoint(max-width $large) {
-  //   /* fix z-index order of follow links */
-  //   position: relative;
-  //   z-index: 10;
-  //   -webkit-transform: translate3d(0, 0, 0);
-  //   transform: translate3d(0, 0, 0);
-  // }
+  padding: 0.75em 1em 1em;
+  text-align: center;
+
+  // Centre the stacked profile on mobile; desktop keeps the float layout
+  @include breakpoint(max-width $large-max) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
   @include breakpoint($large) {
+    clear: none; // sit beside the main content instead of above it
     float: inline-start;
+    padding-left: $spacing-lg;
     width: calc(#{$right-sidebar-width-narrow} - 1em);
     opacity: $opacity-muted;
     transition: opacity $transition-fast;
@@ -106,54 +110,51 @@
   }
 }
 
-.splash .sidebar-right {
-  @include breakpoint($large) {
-    position: relative;
-    float: inline-end;
-    margin-inline-end: 0;
-  }
-
-  @include breakpoint($x-large) {
-    margin-inline-end: 0;
-  }
-}
-
 /*
    Author profile and links
    ========================================================================== */
 
 .author-avatar {
-  display: table-cell;
-  vertical-align: top;
-  width: $avatar-size-sm;
-  height: $avatar-size-sm;
-
-  @include breakpoint($large) {
-    display: block;
-    width: auto;
-    height: auto;
-  }
+  display: block;
+  margin: 0 auto $spacing-md;
 
   img {
+    width: $avatar-size-lg;
+    height: $avatar-size-lg;
     max-width: $avatar-max-width;
+    margin-bottom: $spacing-md;
     border-radius: $border-radius-circle;
+    object-fit: cover;
 
     @include breakpoint($large) {
       padding: $spacing-xxs-px;
       border: $border-width-standard solid $border-color;
     }
+
+    // max-width lifts the $avatar-max-width cap so the image stays square
+    @include breakpoint(max-width $large-wide) {
+      width: $avatar-size-md;
+      height: $avatar-size-md;
+      max-width: 100%;
+    }
+
+    // The profile spans the full width on phones, so use the desktop size
+    @include breakpoint(max-width $medium) {
+      width: $avatar-size-lg;
+      height: $avatar-size-lg;
+    }
   }
 }
 
 .author-content {
-  display: table-cell;
-  vertical-align: top;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
   padding-inline: $spacing-sm-px $spacing-lg-px;
   line-height: 1;
 
   @include breakpoint($large) {
-    display: block;
-    width: 100%;
     padding-inline: 0;
   }
 
@@ -163,27 +164,24 @@
   }
 }
 
-.author-name {
-  margin: 0;
-
-  @include breakpoint($large) {
-    margin-top: $spacing-xs-px;
-    margin-bottom: $spacing-xs-px;
-  }
-}
-
+// .sidebar prefix beats the .sidebar h3 and .sidebar p rules above
 .sidebar .author-name {
-  font-family: $sans-serif;
-  font-size: $type-size-5;
-}
-
-.author-bio {
   margin: 0;
+  font-family: $heading-font;
+  font-size: 1.75em;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.02em;
 
   @include breakpoint($large) {
     margin-top: $spacing-xs-px;
-    margin-bottom: $spacing-md-px;
   }
+}
+
+.sidebar .author-bio {
+  margin: 0.75em 0 $spacing-lg;
+  color: $wcag-text-dark; /* WCAG AA contrast (7.0:1 on white) */
+  font-size: 1em;
+  font-style: italic;
 }
 
 /* Location text - ensure WCAG AA color contrast even with sidebar opacity:0.75 */
@@ -193,8 +191,11 @@
 
 .author-urls-wrapper {
   position: relative;
-  display: table-cell;
-  vertical-align: middle;
+  width: 100%;
+  margin-top: $spacing-xl-em;
+  margin-bottom: $spacing-lg;
+  padding-top: $spacing-md;
+  border-top: 1px solid $border-subtle;
   font-family: $sans-serif;
   z-index: 20;
   cursor: pointer;
@@ -210,101 +211,14 @@
       padding-inline-start: $spacing-xxs-px;
     }
   }
-
-  @include breakpoint($large) {
-    display: block;
-  }
-
-  button {
-    position: relative;
-    margin-bottom: 0;
-
-    &::before {
-      @supports (pointer-events: none) {
-        content: '';
-        position: fixed;
-        top: 0;
-        inset-inline-start: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-      }
-    }
-
-    &.open {
-      &::before {
-        pointer-events: auto;
-      }
-    }
-
-    @include breakpoint($large) {
-      display: none;
-    }
-  }
 }
 
 .author-urls {
-  display: none;
-  position: absolute;
-  inset-inline-end: 0;
-  margin-top: $spacing-sm-px;
-  margin-left: $grid-col-width;
-  margin-right: $grid-col-width;
-  padding: $spacing-xs-px;
+  position: relative;
+  margin: 0;
+  padding: 0;
   list-style-type: none;
-  border: $border-width-standard solid $border-color;
-  border-radius: $border-radius;
-  background: $background-color;
-  box-shadow: $box-shadow-dropdown;
   cursor: default;
-
-  &.is-visible {
-    display: block;
-  }
-
-  @include breakpoint($large) {
-    display: block;
-    position: relative;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  &::before {
-    display: block;
-    content: '';
-    position: absolute;
-    top: $arrow-offset-top;
-    inset-inline-start: calc(50% - #{$arrow-border-width});
-    width: 0;
-    border-style: solid;
-    border-width: 0 $arrow-border-width $arrow-border-width;
-    border-color: $border-color transparent;
-    z-index: 0;
-
-    @include breakpoint($large) {
-      display: none;
-    }
-  }
-
-  &::after {
-    display: block;
-    content: '';
-    position: absolute;
-    top: $arrow-offset-inner;
-    inset-inline-start: calc(50% - #{$arrow-border-width});
-    width: 0;
-    border-style: solid;
-    border-width: 0 $arrow-border-width $arrow-border-width;
-    border-color: $background-color transparent;
-    z-index: 1;
-
-    @include breakpoint($large) {
-      display: none;
-    }
-  }
 
   ul {
     padding: $spacing-xs-px;
@@ -312,20 +226,41 @@
   }
 
   li {
-    white-space: nowrap;
+    display: block;
+    margin-bottom: 0.75em;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &[itemprop='homeLocation'] {
+      margin-bottom: $spacing-lg;
+      color: $wcag-text-muted; // WCAG AA compliant (6.42:1 contrast ratio)
+      font-size: $font-size-medium;
+
+      i {
+        margin-right: $spacing-sm;
+        color: $academic-red;
+        font-size: 1.1em;
+      }
+    }
   }
 
-  a {
-    display: block;
+  // "li a" outranks the mobile ".author-urls a" font-size rule in main.scss
+  li a {
+    display: inline-block;
     margin-bottom: $spacing-xxs-px;
-    padding-block: $border-width-thick;
-    padding-inline-end: $spacing-xxs-px;
-    color: inherit;
-    font-size: $type-size-5;
+    padding: 0.4em 0.6em;
+    border-radius: $border-radius-small;
+    color: $link-primary;
+    font-size: $font-size-large;
     text-decoration: none;
+    transition: $hover-transition;
 
     &:hover {
-      text-decoration: underline;
+      color: $white;
+      background: $academic-red;
+      transform: translateX(2px);
     }
   }
 }
@@ -335,8 +270,6 @@
    ========================================================================== */
 
 .wide .sidebar-right {
-  margin-bottom: $spacing-md;
-
   @include breakpoint($large) {
     position: initial;
     top: initial;
@@ -349,10 +282,5 @@
     &.sticky {
       float: none;
     }
-  }
-
-  @include breakpoint($x-large) {
-    width: initial;
-    margin-inline-end: initial;
   }
 }

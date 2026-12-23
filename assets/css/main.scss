@@ -54,9 +54,7 @@ body {
   text-transform: uppercase;
   text-align: center;
   background: transparent;
-  align-items: center;
   margin: 0 auto;
-  display: flex;
 
   .site-title {
     width: 16.6666666667%;
@@ -120,181 +118,6 @@ html body #main {
   margin-top: 0;
 }
 
-/* SIDEBAR - Academic profile layout matching target */
-/* Use body .sidebar prefix for specificity (0,1,1) to beat theme's (0,1,0) */
-body .sidebar {
-  padding: 0.75em 1em 1em; /* Reduced from 2em for tighter composition */
-
-  // Only apply flex centering on mobile - don't interfere with desktop float layout
-  @media (max-width: $large - 0.0625em) {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  // Remove clear on desktop so sidebar and content float side-by-side
-  // Add left padding to center author profile in sidebar space
-  @media (min-width: $large) {
-    clear: none;
-    padding-left: $spacing-lg; /* Push content toward center of sidebar area */
-  }
-
-  text-align: center;
-
-  // Override theme's table-cell display for proper centering
-  // Specificity: body .sidebar .author-content (0,3,1) beats theme's .author-content (0,1,0)
-  .author-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-  }
-
-  // Fix avatar centering - override theme's table-cell display
-  // and its $avatar-size-sm box below $large, which let the larger img overflow onto the name/bio
-  .author-avatar {
-    display: block;
-    width: auto;
-    height: auto;
-    margin: 0 auto $spacing-md;
-  }
-
-  .author-name,
-  .author-bio,
-  .author-urls-wrapper {
-    text-align: center;
-  }
-
-  .author-avatar img {
-    width: $avatar-size-lg;
-    height: $avatar-size-lg;
-    border-radius: $border-radius-circle;
-    object-fit: cover;
-    margin-bottom: $spacing-md; /* Explicit spacing below avatar */
-
-    // Nested here to match this selector's specificity; a plain .sidebar rule never won.
-    // max-width lifts the theme's $avatar-max-width cap so the image stays square.
-    @media (max-width: $large-wide) {
-      width: $avatar-size-md;
-      height: $avatar-size-md;
-      max-width: 100%;
-    }
-  }
-
-  .author-name {
-    font-size: 1.75em; /* Reduced from 2em for refined hierarchy */
-    font-weight: $font-weight-semibold; /* Reduced from bold (700) to semibold */
-    font-family: $heading-font;
-    letter-spacing: 0.02em; /* Added for elegance */
-    margin-bottom: 0;
-  }
-
-  .author-bio {
-    font-style: italic;
-    color: $wcag-text-dark; /* WCAG AA contrast (7.0:1 on white) */
-    font-size: 1em; /* Reduced from 1.1em for better hierarchy */
-    line-height: $line-height-tight; /* Increased from 1.4 for readability */
-    margin-top: 0.75em; /* Explicit top margin */
-    margin-bottom: $spacing-lg; /* Explicit bottom margin */
-  }
-
-  .author-urls-wrapper {
-    display: block; /* Theme uses table-cell below $large */
-    margin-top: $spacing-xl-em; /* Clear separation from bio */
-    margin-bottom: $spacing-lg;
-    padding-top: $spacing-md;
-    border-top: 1px solid $border-subtle; /* Subtle visual divider */
-    width: 100%;
-    text-align: center; /* Center the Follow button */
-    overflow: visible; /* Fix truncation */
-
-    > button,
-    > button.btn {
-      display: inline-block; /* Override theme's block display */
-      margin-bottom: $spacing-md;
-    }
-  }
-
-  // Below $large the theme turns this list into a dropdown opened by a Follow button,
-  // which author-profile.html doesn't render; apply the theme's inline $large styles everywhere
-  .author-urls {
-    display: block;
-    position: relative;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    text-align: center;
-    overflow: visible; /* Fix truncation */
-
-    &::before,
-    &::after {
-      display: none; /* Dropdown arrow */
-    }
-
-    li {
-      display: block;
-      margin-bottom: 0.75em; /* Increased from 0.5em */
-      @include text-wrap-normal; /* Fix truncation with mixin */
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-
-      // Location styling
-      &[itemprop='homeLocation'] {
-        font-size: $font-size-medium;
-        color: $wcag-text-muted; // WCAG AA compliant (6.42:1 contrast ratio)
-        margin-bottom: $spacing-lg;
-        display: block;
-        text-align: center;
-        @include text-wrap-normal;
-
-        i {
-          font-size: 1.1em;
-          color: $academic-red;
-          margin-right: $spacing-sm;
-        }
-      }
-    }
-
-    // Link styling with specificity - body .sidebar .author-urls li a (0,4,1)
-    li a {
-      font-size: $font-size-large; /* Slightly smaller links */
-      color: $link-primary;
-      text-decoration: none;
-      padding: 0.4em 0.6em; /* Increased padding */
-      border-radius: $border-radius-small;
-      transition: $hover-transition;
-      display: inline-block; /* Allow padding to work properly */
-      @include text-wrap-normal;
-
-      &:hover {
-        color: $white;
-        background: $academic-red;
-        transform: translateX(2px); /* Subtle hover effect */
-      }
-    }
-  }
-
-  .btn {
-    background: $bg-light;
-    @include border-medium;
-    color: $wcag-text-dark; /* WCAG AA contrast (6.3:1 on #f8f9fa background) */
-    font-size: $font-size-large;
-    padding: 0.6em $spacing-md;
-    display: block;
-    margin-bottom: $spacing-md;
-
-    &:hover {
-      background: $bg-lighter;
-      color: $text-color;
-    }
-  }
-}
-
 /* CONTENT HEADINGS - Enhanced for long-form reading */
 .page-content {
   font-family: $base-font;
@@ -354,7 +177,6 @@ body .sidebar {
 /* NOTE: Syntax colors now come from base16 variable overrides in _sass/variables.scss */
 body div.highlighter-rouge,
 body figure.highlight {
-  background: $code-bg;
   border: 1px solid $border-subtle;
   border-radius: $border-radius;
   padding: $spacing-md;
@@ -443,8 +265,6 @@ body .language-plaintext.highlighter-rouge {
 
 /* TABLES - Clean, readable styling */
 table {
-  width: 100%;
-  border-collapse: collapse;
   margin: $spacing-xl 0;
   font-size: $font-size-large;
 
@@ -598,16 +418,6 @@ html body a {
   }
 }
 
-/* Masthead links - dark text on light background */
-html body .greedy-nav a,
-html body .greedy-nav .site-title {
-  color: $text-color;
-
-  &:hover {
-    color: $link-hover;
-  }
-}
-
 /* FOOTER - Clean styling (WCAG colors defined in _footer.scss) */
 .page-footer {
   @include border-light-top;
@@ -633,11 +443,6 @@ html body .greedy-nav .site-title {
     padding: 0.25rem;
   }
 
-  .sidebar {
-    padding: 0.25rem;
-    text-align: center;
-  }
-
   .page-content {
     padding: 0 0.25rem;
   }
@@ -647,13 +452,6 @@ html body .greedy-nav .site-title {
   /* Larger base text on phones; em-sized text and icons scale with it */
   body {
     font-size: $font-size-mobile-base;
-  }
-
-  /* Profile photo: use the desktop size, since the profile spans the full width on phones */
-  /* body prefix matches the specificity of the body .sidebar rule above */
-  body .sidebar .author-avatar img {
-    width: $avatar-size-lg;
-    height: $avatar-size-lg;
   }
 
   /* The theme sizes this UI text at 0.6-0.75em or 14px, too small to read on phones */

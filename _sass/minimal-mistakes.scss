@@ -23,7 +23,8 @@
 @import 'minimal-mistakes/masthead';
 @import 'minimal-mistakes/navigation';
 @import 'minimal-mistakes/footer';
-@import 'minimal-mistakes/search';
+
+// 'minimal-mistakes/search' is not imported while site.search is off; restore it when enabling search
 @import 'minimal-mistakes/syntax';
 
 /* Utility classes */

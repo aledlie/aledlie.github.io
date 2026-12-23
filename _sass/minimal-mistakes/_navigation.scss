@@ -1,5 +1,3 @@
-@use 'sass:color';
-
 /* ==========================================================================
    NAVIGATION
    ========================================================================== */
@@ -171,10 +169,7 @@
 
 .greedy-nav {
   position: relative;
-  display: -webkit-box;
-  display: flexbox;
   display: flex;
-  -ms-flex-align: center;
   align-items: center;
   min-height: $nav-height;
   background: $background-color;
@@ -202,253 +197,11 @@
   img {
     transition: none;
   }
-
-  &__toggle {
-    -ms-flex-item-align: center;
-    align-self: center;
-    height: $nav-toggle-height;
-    border: 0;
-    outline: none;
-    background-color: transparent;
-    cursor: pointer;
-  }
-
-  .visible-links {
-    display: -webkit-box;
-    display: flexbox;
-    display: flex;
-    -ms-flex-pack: end;
-    justify-content: flex-end;
-    flex: 1;
-    overflow: hidden;
-
-    li {
-      flex: none;
-    }
-
-    a {
-      position: relative;
-
-      &::before {
-        content: '';
-        position: absolute;
-        inset-inline-start: 0;
-        bottom: 0;
-        height: $border-accent-width;
-        background: $primary-color;
-        width: 100%;
-        transition: $global-transition;
-        transform: scaleX(0) translate3d(0, 0, 0); // hide
-      }
-
-      &:hover::before {
-        transform: scaleX(1); // reveal
-      }
-    }
-  }
-
-  .hidden-links {
-    position: absolute;
-    top: 100%;
-    inset-inline-end: 0;
-    margin-top: $spacing-sm-px;
-    padding: $spacing-xxs-px;
-    border: $border-width-standard solid $border-color;
-    border-radius: $border-radius;
-    background: $background-color;
-    box-shadow: $box-shadow-dropdown;
-
-    &.hidden {
-      display: none;
-    }
-
-    a {
-      margin: 0;
-      padding: $spacing-xs-px $spacing-md-px;
-      font-size: $type-size-5;
-
-      &:hover {
-        color: $masthead-link-color-hover;
-        background: $navicon-link-color-hover;
-      }
-    }
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: $arrow-offset-top;
-      inset-inline-end: $spacing-xs-px;
-      width: 0;
-      border-style: solid;
-      border-width: 0 $spacing-xs-px $spacing-xs-px;
-      border-color: $border-color transparent;
-      display: block;
-      z-index: 0;
-    }
-
-    &::after {
-      content: '';
-      position: absolute;
-      top: $arrow-offset-inner;
-      inset-inline-end: $spacing-xs-px;
-      width: 0;
-      border-style: solid;
-      border-width: 0 $spacing-xs-px $spacing-xs-px;
-      border-color: $background-color transparent;
-      display: block;
-      z-index: 1;
-    }
-
-    li {
-      display: block;
-      border-bottom: $border-width-standard solid $border-color;
-
-      &:last-child {
-        border-bottom: none;
-      }
-    }
-  }
-}
-
-.no-js {
-  .greedy-nav {
-    .visible-links {
-      flex-wrap: wrap;
-      overflow: visible;
-    }
-  }
 }
 
 /*
      Navigation list
      ========================================================================== */
-
-.nav-list {
-  margin-bottom: $spacing-lg;
-
-  input[type='checkbox'],
-  label {
-    display: none;
-  }
-
-  @include breakpoint(max-width $large-max) {
-    label {
-      position: relative;
-      display: inline-block;
-      padding: $spacing-sm $spacing-2xl-em $spacing-sm $spacing-md;
-      color: $gray;
-      font-size: $type-size-6;
-      font-weight: bold;
-      border: $border-width-standard solid $light-gray;
-      border-radius: $border-radius;
-      z-index: 20;
-      transition: $transition-fast;
-      cursor: pointer;
-
-      &::before,
-      &::after {
-        content: '';
-        position: absolute;
-        inset-inline-end: $spacing-md;
-        top: $toc-indent-1;
-        width: $spacing-md-rem;
-        height: $spacing-xxs-rem;
-        line-height: 1;
-        background-color: $gray;
-        transition: $transition-fast;
-      }
-
-      &::after {
-        transform: rotate(90deg);
-      }
-
-      &:hover {
-        color: $white;
-        border-color: $gray;
-        background-color: color.mix($white, $black, 20%);
-
-        &::before,
-        &::after {
-          background-color: $white;
-        }
-      }
-    }
-
-    /* selected */
-    input:checked + label {
-      color: $white;
-      background-color: color.mix(white, #000, 20%);
-
-      &::before,
-      &::after {
-        background-color: $white;
-      }
-    }
-
-    /* on hover show expand */
-    label:hover::after {
-      transform: rotate(90deg);
-    }
-
-    input:checked + label:hover::after {
-      transform: rotate(0);
-    }
-
-    ul {
-      margin-bottom: $spacing-md;
-    }
-
-    a {
-      display: block;
-      padding: $spacing-xxs 0;
-
-      @include breakpoint($large) {
-        padding-top: $spacing-xs;
-        padding-bottom: $spacing-xs;
-      }
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-}
-
-.nav-list .nav-items {
-  margin: 0;
-  font-size: $font-size-nav-items;
-
-  a {
-    color: inherit;
-  }
-
-  .active {
-    margin-inline-start: -$spacing-sm;
-    padding-inline: $spacing-sm;
-    font-weight: bold;
-  }
-
-  @include breakpoint(max-width $large-max) {
-    position: relative;
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    z-index: 10;
-    transition: $transition-medium;
-    transform: translate(0, $transform-offset-sm);
-  }
-}
-
-@include breakpoint(max-width $large-max) {
-  .nav-list input:checked ~ .nav-items {
-    transition: $transition-slow;
-    max-height: $max-height-collapse; /* exaggerate max-height to accommodate tall lists */
-    overflow: visible;
-    opacity: 1;
-    margin-top: $spacing-md;
-    transform: translate(0, 0);
-  }
-}
 
 .nav-title {
   margin: 0;
@@ -456,17 +209,6 @@
   font-family: $sans-serif-narrow;
   font-size: $type-size-5;
   font-weight: bold;
-}
-
-.nav-sub-title {
-  display: block;
-  margin: $spacing-sm-rem 0;
-  padding: $spacing-xs 0;
-  font-family: $sans-serif-narrow;
-  font-size: $type-size-6;
-  font-weight: bold;
-  text-transform: uppercase;
-  border-bottom: $border-width-standard solid $border-color;
 }
 
 /*
