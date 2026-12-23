@@ -1,201 +1,76 @@
 # _sass Directory
 
-This directory contains all the Sass/SCSS stylesheets for "The Parlor" Jekyll site. The styles are organized in a modular structure for maintainability and follow modern Sass best practices.
+Local Sass for the site. Most styling comes from the `minimal-mistakes-jekyll` gem; this directory holds only the site's variables and the theme partials that are overridden locally.
 
-## 📁 Directory Structure
+## Directory Structure
 
 ```
 _sass/
-├── README.md                    # This file
-├── variables.scss               # Global Sass variables
-├── mixins.scss                  # Utility mixins and functions
-├── minimal-mistakes.scss        # Main theme import file
-├── _base.scss                   # Base HTML element styles
-├── _buttons.scss               # Button component styles
-├── _footer.scss                # Footer component styles
-├── _forms.scss                 # Form styling (modern version)
-├── _sidebar.scss               # Sidebar component styles
-├── coderay.scss                # CodeRay syntax highlighting
-├── elements.scss               # Base elements (buttons, wells, images)
-├── grid.scss                   # Grid system mixins
-├── normalize.scss              # CSS normalization/reset
-├── page.scss                   # Page layout and content styling
-├── print.scss                  # Print-specific styles
-├── site.scss                   # Site-wide global styles
-├── typography.scss             # Typography and font styles
-├── minimal-mistakes/           # Theme-specific components
-│   ├── _footer.scss
-│   ├── _search.scss
-│   ├── _sidebar.scss
-│   ├── _syntax.scss
-│   ├── _tables.scss
-│   └── utils.scss
-└── vendor/                     # Third-party styles
-    ├── _fonts.scss             # Google Fonts definitions
-    ├── google/                 # Google-specific vendor files
-    └── _site/                  # Site-specific vendor files
+├── README.md                # This file
+├── variables.scss           # Site variables and mixins (loaded before the theme)
+├── minimal-mistakes.scss    # Theme import list (overrides the gem's copy)
+└── minimal-mistakes/        # Local overrides of the gem's partials
+    ├── _footer.scss
+    ├── _navigation.scss
+    └── _sidebar.scss
 ```
 
-## 🎨 Key Features
+## How It Loads
 
-### **Modern Sass Architecture**
-- Uses `@use` instead of deprecated `@import`
-- Modular component-based organization
-- Proper namespace management with `as *` syntax
-- Modern CSS properties without outdated vendor prefixes
+`assets/css/main.scss` is the entry point:
 
-### **Typography System**
-- **Primary Font**: PT Serif (serif font for body text)
-- **Heading Font**: PT Sans Narrow (sans-serif for headings)
-- **Code Font**: Monaco, Courier New (monospace for code)
-- Responsive typography with rem units and pixel fallbacks
+1. `@import 'variables'` loads `variables.scss`. The gem declares its variables with `!default`, so values set here win.
+2. `@import 'minimal-mistakes'` loads `minimal-mistakes.scss`, which imports the theme partials in order.
+3. The rest of `main.scss` holds site-specific rules, using selector specificity (not `!important`) to override the theme.
 
-### **Color Palette**
-- Comprehensive color system with semantic naming
-- Brand colors for social media platforms
-- UI state colors (success, warning, danger, info)
-- Accessible contrast ratios
+For each `@import 'minimal-mistakes/<name>'`, Sass uses the file in `_sass/minimal-mistakes/` when one exists and otherwise falls back to the gem's partial. Every partial not listed above (base, tables, syntax, page, archive, print and so on) comes from the gem. Run `bundle show minimal-mistakes-jekyll` to find the gem's sources.
 
-### **Grid System**
-- Flexible 12-column grid system
-- Responsive breakpoints (micro, small, medium, large, x-large)
-- Utility mixins for grid manipulation
+Output is compressed (`sass.style` in `_config.yml`).
 
-## 🔧 Key Files Explained
+## Files
 
-### **`variables.scss`**
-Central configuration file containing:
-- Typography settings and font stacks
-- Color palette (brand colors, UI colors, syntax highlighting)
-- Breakpoint definitions
-- Component-specific variables
-- Grid and layout settings
+### `variables.scss`
 
-### **`mixins.scss`** ⭐ *Recently Modernized*
-Utility mixins for common CSS patterns:
-- **Typography**: `font-size()`, `font-rem()`, `font()`
-- **Layout**: `clearfix()`, `center-block()`, `flex-center()`
-- **Effects**: `rounded()`, `box-shadow()`, `transition()`
-- **Responsive**: `breakpoint()` mixin for media queries
-- **Modern CSS**: Removed outdated vendor prefixes
+- Typography: font stacks, line-height and font-weight scales, font-size scale
+- Colors: core palette, gray scale, WCAG AA text colors, footer colors, base16 syntax-highlighting palette (`$base00`–`$base0f`), brand colors
+- Breakpoints: `$small` (37.5em), `$medium` (48em), `$large` (62em), `$large-max`, `$large-wide` (64em), `$x-large` (86.375em)
+- Spacing, timing, opacity and component-dimension scales
+- Mixins: `border-subtle`, `border-light-top`, `border-light-bottom`, `border-bottom-accent`, `border-medium`, `notice-box`, `status-indicator`, `text-wrap-normal`
 
-### **`minimal-mistakes.scss`**
-Main import file that loads the Minimal Mistakes theme components in the correct order.
+### `minimal-mistakes.scss`
 
-### **Component Files**
-- **`_buttons.scss`**: Button styles with color variants
-- **`_forms.scss`**: Form styling with focus states and validation
-- **`_sidebar.scss`**: Sidebar layout and author profile
-- **`_footer.scss`**: Footer layout and social links
+The theme's import list. The search partial is not imported while `site.search` is off; restore `@import 'minimal-mistakes/search';` (after the footer import) when enabling search.
 
-## 🚀 Recent Improvements
+### `minimal-mistakes/` overrides
 
-### **✅ Completed Modernizations:**
+| File | Why it is overridden |
+|------|----------------------|
+| `_footer.scss` | Footer uses the kebab-case `.page-footer` class and WCAG AA footer colors |
+| `_navigation.scss` | Masthead, pagination and table-of-contents styles for the local kebab-case markup |
+| `_sidebar.scss` | Sidebar and author profile for the local markup (no Follow-button dropdown) |
 
-1. **Removed Duplicate Files**
-   - Consolidated `forms.scss` and `_forms.scss` (kept newer version)
-   - Removed duplicate `vendor/_fonts.scss''`
+An overridden partial replaces the gem's file entirely, so it does not pick up upstream fixes. Keep an override only when it differs from the gem in output; a partial that only swaps literals for same-value variables should be deleted so the gem's copy loads.
 
-2. **Updated Font Loading** 
-   - Changed Google Fonts URLs from HTTP to HTTPS
-   - Fixed `@font_face` syntax to `@font-face`
+## Development Guidelines
 
-3. **Modernized Sass Syntax**
-   - Updated `@use` statements with proper namespacing
-   - Removed outdated vendor prefixes (-webkit-, -moz-, -ms-, -o-)
-   - Simplified mixins for modern browser support
-   - Added modern flexbox utilities
+- Prefer changing a variable in `variables.scss` over forking a partial.
+- Put site-specific rules in `assets/css/main.scss`; raise specificity with a parent selector (`body .sidebar …`) instead of `!important`. See [docs/css-maintainability-fix.md](../docs/css-maintainability-fix.md).
+- Use the theme's `breakpoint` mixin with the breakpoint variables:
 
-4. **Enhanced Mixins**
-   - Added `flex-center()` and `flex-between()` utilities
-   - Improved `breakpoint()` mixin for responsive design
-   - Streamlined animation and transform mixins
+  ```scss
+  .my-component {
+    padding: $spacing-md;
 
-5. **Code Quality**
-   - Consistent indentation and formatting
-   - Proper Sass variable scoping
-   - Removed IE-specific hacks and fallbacks
-
-## 📱 Responsive Design
-
-The stylesheet system includes comprehensive responsive design:
-
-```scss
-// Breakpoint variables
-$micro: "only screen and (min-width: 30em)";      // 480px
-$small: "only screen and (min-width: 37.5em)";    // 600px  
-$medium: "only screen and (min-width: 48em)";     // 768px
-$large: "only screen and (min-width: 62em)";      // 992px
-$x-large: "only screen and (min-width: 86.375em)"; // 1382px
-```
-
-Usage:
-```scss
-@include breakpoint(large) {
-  // Styles for large screens and up
-}
-```
-
-## 🎯 Performance Optimizations
-
-- **Minimal CSS Output**: Removed redundant vendor prefixes
-- **Efficient Imports**: Uses `@use` for better dependency management
-- **Optimized Fonts**: HTTPS font loading with proper fallbacks
-- **Print Styles**: Dedicated print stylesheet for better document printing
-
-## 🔍 Syntax Highlighting
-
-Code syntax highlighting is handled by:
-- **`coderay.scss`**: CodeRay syntax highlighter styles
-- **`minimal-mistakes/_syntax.scss`**: Theme's syntax highlighting
-- Supports multiple color schemes and programming languages
-
-## 🛠️ Development Guidelines
-
-### **Adding New Styles**
-1. Use existing variables from `variables.scss`
-2. Create mixins for reusable patterns
-3. Follow BEM-like naming conventions
-4. Test across all breakpoints
-
-### **Modifying Colors**
-1. Update variables in `variables.scss`
-2. Use Sass color functions for variations:
-   ```scss
-   color: color.adjust($primary-color, $lightness: 10%);
-   ```
-
-### **Adding Responsive Styles**
-```scss
-.my-component {
-  // Mobile-first base styles
-  padding: 1rem;
-  
-  @include breakpoint(medium) {
-    // Tablet styles
-    padding: 2rem;
+    @include breakpoint($large) {
+      padding: $spacing-lg;
+    }
   }
-  
-  @include breakpoint(large) {
-    // Desktop styles  
-    padding: 3rem;
-  }
-}
-```
+  ```
 
-## 📚 Dependencies
+- Lint with `npm run lint:scss` and build with `npm run build` before committing.
 
-- **Sass/SCSS**: Modern Sass with `@use` module system
-- **Minimal Mistakes Theme**: Base Jekyll theme
-- **Google Fonts**: PT Serif and PT Sans Narrow font families
+## Related Files
 
-## 🔗 Related Files
-
-- **`assets/css/main.scss`**: Main stylesheet that imports these files
-- **`_config.yml`**: Jekyll configuration with theme settings
-- **`Gemfile`**: Ruby dependencies including Sass gems
-
----
-
-*Last updated: August 2025*
-*Maintained by: The Parlor development team*
+- `assets/css/main.scss`: entry stylesheet and site-specific rules
+- `_config.yml`: `sass` settings and theme selection
+- `config/stylelintrc.json`: SCSS lint rules

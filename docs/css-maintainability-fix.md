@@ -1,6 +1,7 @@
 # CSS Maintainability Fix
 
 **Date**: 2026-01-31
+**Updated**: 2026-12-23 (search override and footer flags removed; see below)
 **Goal**: Reduce `!important` declarations from 130 to <20 justified ones while maintaining WCAG AA compliance and visual parity.
 
 ## Results Summary
@@ -8,17 +9,16 @@
 | Location | Before | After | Change |
 |----------|--------|-------|--------|
 | `assets/css/main.scss` | 123 | 0 | -123 |
-| `_sass/minimal-mistakes/_footer.scss` | 6 | 6 | 0 (justified) |
-| `_sass/minimal-mistakes/_search.scss` | 1 | 1 | 0 (justified) |
-| **Custom Code Total** | **130** | **7** | **-123** |
+| `_sass/minimal-mistakes/_footer.scss` | 6 | 0 | -6 (removed 2026-12-23) |
+| `_sass/minimal-mistakes/_search.scss` | 1 | 0 | -1 (file removed 2026-12-23) |
+| **Custom Code Total** | **130** | **0** | **-130** |
 
 ### Compiled CSS Analysis
 
-The compiled `main.css` contains ~58 `!important` declarations, all from:
+The compiled `main.css` contains 51 `!important` declarations, all from:
 - Vendor CSS (Magnific Popup lightbox)
 - Theme gem print styles
 - Theme gem notice/button components
-- Justified footer overrides (WCAG AA compliance)
 
 ## Techniques Used
 
@@ -80,18 +80,13 @@ body .sidebar .author__avatar { display: block; }
 
 **Impact**: Eliminated author profile and archive link overrides.
 
-## Justified Remaining `!important` (7 total)
+## Remaining `!important` in custom code (none)
 
-### Footer Colors (6)
-Located in `_sass/minimal-mistakes/_footer.scss`:
-- WCAG AA compliance requires specific contrast ratios
-- Theme's cascade complexity makes specificity escalation impractical
-- Colors validated: 7.4:1 and 14.0:1 contrast ratios
+### Footer Colors (removed)
+The original fix kept six `!important` flags on the footer text and link colours in `_sass/minimal-mistakes/_footer.scss`. They were removed on 2026-12-23: the footer selectors already outrank every competing rule (`.page__footer-copyright a` at (0,1,1) beats `html body a` at (0,0,3), and comes after the theme's `a:visited`), so the WCAG AA colours apply without them. Contrast ratios are unchanged: 7.4:1 and 14.0:1.
 
-### Search Widget (1)
-Located in `_sass/minimal-mistakes/_search.scss`:
-- Algolia integration requires this override
-- Third-party widget styles cannot be controlled
+### Search Widget (removed)
+The original fix kept one `!important` in `_sass/minimal-mistakes/_search.scss` for the Algolia widget. That override file was deleted on 2026-12-23, along with its import in `_sass/minimal-mistakes.scss`, because `site.search` is off and no page renders search markup. If search is enabled again, restore the import (the gem's partial then loads) and re-check whether the Algolia override is still needed.
 
 ## Files Modified
 
